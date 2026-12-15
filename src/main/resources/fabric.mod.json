@@ -24,18 +24,18 @@
     ],
     "voicechat": [
       "me.aidanskye.submerged.compat.SubmergedVoicechatPlugin"
+    ],
+    "mixinsquared": [
+      "me.aidanskye.submerged.SubmergedMixinCanceller"
     ]
   },
   "mixins": [
-    "submerged.mixins.json",
-    {
-      "config": "submerged.client.mixins.json",
-      "environment": "client"
-    }
+    "submerged.mixins.json"
   ],
   "custom": {
     "cardinal-components": [
-      "submerged:map"
+      "submerged:map",
+      "submerged:wordle"
     ]
   },
   "depends": {

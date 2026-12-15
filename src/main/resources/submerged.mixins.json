@@ -5,8 +5,11 @@
   "plugin": "me.aidanskye.submerged.SubmergedMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AltruistManagerMixin",
     "BlackoutDetailsMixin",
     "BlackoutMixin",
+    "BodyguardManagerMixin",
+    "C4ModelTransformsMixin",
     "EntityMixin",
     "GameFunctionsMixin",
     "GameSettingsCommandMixin",
@@ -23,9 +26,11 @@
     "PelicanManagerMixin",
     "PlayerEntityMixin",
     "PlayerMoodComponentMixin",
+    "SpyManagerMixin",
     "TaskMixin",
     "ThiefTakeItemPacketMixin",
-    "ToggleableFacingLightBlockMixin"
+    "ToggleableFacingLightBlockMixin",
+    "WatheMixin"
   ],
   "mixinextras": {
     "minVersion": "0.5.3"
@@ -33,6 +38,12 @@
   "injectors": {
     "defaultRequire": 1
   },
+  "client": [
+    "client.GexpressCaseRewardPreviewMixin",
+    "client.GexpressItemRendererMixin",
+    "client.GexpressSkinPanelWidgetMixin",
+    "client.LivingEntityRendererMixin"
+  ],
   "overwrites": {
     "requireAnnotations": true
   }

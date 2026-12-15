@@ -1,15 +1,8 @@
 package me.aidanskye.submerged.command.sub;
 
-import cat.rezelyn.watheextended.cca.WatheExtendedWorldComponent;
+import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import dev.doctor4t.wathe.api.GameMode;
-import dev.doctor4t.wathe.api.MapEffect;
-import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.MapVariablesWorldComponent;
-import dev.doctor4t.wathe.command.argument.GameModeArgumentType;
-import dev.doctor4t.wathe.command.argument.MapEffectArgumentType;
-import dev.doctor4t.wathe.game.GameConstants;
-import dev.doctor4t.wathe.game.GameFunctions;
 import me.aidanskye.submerged.cca.SubmergedWorldMapComponent;
 import me.aidanskye.submerged.command.argument.MapArgumentType;
 import me.aidanskye.submerged.maps.SubmergedMap;
@@ -17,7 +10,6 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.text.Text;
-import org.jetbrains.annotations.Nullable;
 
 public class SetMapSubCommand {
     public static LiteralArgumentBuilder<ServerCommandSource> getTree() {

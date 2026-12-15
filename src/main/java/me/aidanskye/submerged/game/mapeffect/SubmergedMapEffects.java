@@ -9,10 +9,12 @@ import me.aidanskye.submerged.game.mapeffect.clover.SubmergedNightCloverMapEffec
 import me.aidanskye.submerged.game.mapeffect.clue.SubmergedDayClueMapEffect;
 import me.aidanskye.submerged.game.mapeffect.clue.SubmergedNightClueMapEffect;
 import me.aidanskye.submerged.game.mapeffect.clue.SubmergedSundownClueMapEffect;
+import me.aidanskye.submerged.game.mapeffect.fnaf.SubmergedNightFnafMapEffect;
 import me.aidanskye.submerged.game.mapeffect.mineshaft.SubmergedNightMineshaftMapEffect;
 import me.aidanskye.submerged.game.mapeffect.polus.SubmergedDayPolusMapEffect;
 import me.aidanskye.submerged.game.mapeffect.polus.SubmergedNightPolusMapEffect;
 import me.aidanskye.submerged.game.mapeffect.polus.SubmergedSundownPolusMapEffect;
+import me.aidanskye.submerged.game.mapeffect.s23.SubmergedNightSierpinski23MapEffect;
 import me.aidanskye.submerged.game.mapeffect.tree.SubmergedNightTreeMapEffect;
 import me.aidanskye.submerged.game.mapeffect.yacht.SubmergedDayYachtMapEffect;
 import me.aidanskye.submerged.game.mapeffect.yacht.SubmergedNightYachtMapEffect;
@@ -77,7 +79,13 @@ public class SubmergedMapEffects {
     //Sierpinski-23
     public static final Identifier SUBMERGED_SIERPINSKI23_NIGHT_ID = Submerged.id("submerged_sierpinski23_night");
 
-    public static final MapEffect SUBMERGED_SIERPINSKI23_NIGHT = registerMapEffect(SUBMERGED_SIERPINSKI23_NIGHT_ID, new SubmergedNightTreeMapEffect(SUBMERGED_SIERPINSKI23_NIGHT_ID));
+    public static final MapEffect SUBMERGED_SIERPINSKI23_NIGHT = registerMapEffect(SUBMERGED_SIERPINSKI23_NIGHT_ID, new SubmergedNightSierpinski23MapEffect(SUBMERGED_SIERPINSKI23_NIGHT_ID));
+
+    //Fnaf
+    public static final Identifier SUBMERGED_FNAF_NIGHT_ID = Submerged.id("submerged_fnaf_night");
+
+    public static final MapEffect SUBMERGED_FNAF_NIGHT = registerMapEffect(SUBMERGED_FNAF_NIGHT_ID, new SubmergedNightFnafMapEffect(SUBMERGED_FNAF_NIGHT_ID));
+
 
     public static void registerMapEffects() {
         Submerged.LOGGER.info("Registered Map Effects");

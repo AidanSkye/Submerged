@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.15-SNAPSHOT'
+    id 'fabric-loom' version '1.19-SNAPSHOT'
     id 'maven-publish'
 }
 
@@ -11,12 +11,17 @@ base {
 }
 
 loom {
-    splitEnvironmentSourceSets()
+//    splitEnvironmentSourceSets()
 
     mods {
         "submerged" {
             sourceSet sourceSets.main
-            sourceSet sourceSets.client
+//            sourceSet sourceSets.client
+        }
+    }
+    runs {
+        client {
+            programArgs(["--username", "AidanSkye", "--uuid", "72f340ae-fc6d-4442-9ebc-765ae878aa3d"])
         }
     }
 }
@@ -59,6 +64,14 @@ repositories {
         name 'Xander Maven'
         url 'https://maven.isxander.dev/releases'
     }
+
+    //--- mixin squared ---
+    maven { url = "https://maven.bawnorton.com/releases" }
+
+    // Mirror
+    maven { url = "https://maven.enjarai.dev/mirrors" }
+    //--- mixin squared ---
+
 }
 
 dependencies {
@@ -67,8 +80,10 @@ dependencies {
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
+    include(implementation(annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:0.3.9")))
+
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    modApi "dev.doctor4t:wathe:1.3.2-1.21.1"
+    modApi "dev.doctor4t:wathe:${project.wathe_version}"
     modImplementation include ("org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}")
     modImplementation include ("org.ladysnake.cardinal-components-api:cardinal-components-world:${project.cca_version}")
     modImplementation include ("org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}")

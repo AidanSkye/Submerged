@@ -1,13 +1,10 @@
 package me.aidanskye.submerged.game.mapeffect.clover;
 
-import cat.rezelyn.watheextended.cca.WatheExtendedWorldComponent;
 import dev.doctor4t.wathe.api.MapEffect;
 import dev.doctor4t.wathe.api.WatheMapEffects;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.TrainWorldComponent;
-import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.index.WatheItems;
-import dev.mapselect.preset.map.RoomKeyRange;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.LoreComponent;
@@ -19,7 +16,6 @@ import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
-import java.awt.*;
 import java.util.Collections;
 import java.util.List;
 

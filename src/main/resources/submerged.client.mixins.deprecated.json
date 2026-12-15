@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "me.aidanskye.submerged.mixin.client",
+  "plugin": "me.aidanskye.submerged.client.SubmergedClientMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "GexpressCaseRewardPreviewMixin",
+    "GexpressItemRendererMixin",
+    "GexpressSkinPanelWidgetMixin",
+    "LivingEntityRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

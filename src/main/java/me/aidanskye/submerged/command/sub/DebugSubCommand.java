@@ -1,8 +1,11 @@
 package me.aidanskye.submerged.command.sub;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import dev.doctor4t.wathe.cca.PlayerMoodComponent;
+import me.aidanskye.submerged.cca.SubmergedPlayerWordleComponent;
 import me.aidanskye.submerged.cca.SubmergedWorldMapComponent;
 import me.aidanskye.submerged.command.argument.MapArgumentType;
+import me.aidanskye.submerged.game.task.utils.TaskUtils;
 import me.aidanskye.submerged.maps.SubmergedMap;
 import me.aidanskye.submerged.maps.SubmergedMaps;
 import net.minecraft.server.command.CommandManager;
@@ -25,6 +28,21 @@ public class DebugSubCommand {
                 )
                 .then(CommandManager.literal("listMaps")
                         .executes(context -> listMaps(context.getSource()))
+                )
+                .then(CommandManager.literal("printTaskCompletions")
+                        .executes(context -> {
+                            for (PlayerMoodComponent.Task task : PlayerMoodComponent.Task.values()) {
+                                context.getSource().sendMessage(Text.literal(TaskUtils.getTaskCompletionMessage(task)));
+                            }
+                            return 1;
+                        })
+                )
+                .then(CommandManager.literal("resetWordle")
+                        .executes(context -> {
+                            if (context.getSource().getPlayer() == null) return 1;
+                            SubmergedPlayerWordleComponent.KEY.get(context.getSource().getPlayer()).reset();
+                            return 1;
+                        })
                 );
     }
 

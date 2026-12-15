@@ -1,8 +1,6 @@
 package me.aidanskye.submerged.item;
 
 import dev.doctor4t.wathe.cca.MapVariablesWorldComponent;
-import dev.doctor4t.wathe.game.GameConstants;
-import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;

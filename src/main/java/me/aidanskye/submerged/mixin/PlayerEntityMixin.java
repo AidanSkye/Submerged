@@ -4,7 +4,6 @@ import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
 import me.aidanskye.submerged.Submerged;
 import me.aidanskye.submerged.game.mapeffect.polus.SubmergedPolusMapEffect;
-import me.aidanskye.submerged.game.mapeffect.yacht.SubmergedYachtMapEffect;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.player.PlayerEntity;

@@ -13,10 +13,7 @@ import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
 import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 public class SubmergedWorldMapComponent implements AutoSyncedComponent {
     public static final ComponentKey<SubmergedWorldMapComponent> KEY = ComponentRegistry.getOrCreate(Submerged.id("map"), SubmergedWorldMapComponent.class);
@@ -31,6 +28,7 @@ public class SubmergedWorldMapComponent implements AutoSyncedComponent {
     }
 
     SubmergedMap MAP = SubmergedMaps.HARPY_EXPRESS;
+    Set<Identifier> MAP_IDS = new HashSet<>();
 
     public SubmergedMap getMap() {
         return MAP;
@@ -41,6 +39,15 @@ public class SubmergedWorldMapComponent implements AutoSyncedComponent {
         this.sync();
     }
 
+    public Set<Identifier> getMaps() {
+        return MAP_IDS;
+    }
+
+    public void setMaps(Set<Identifier> maps) {
+        this.MAP_IDS = maps;
+        this.sync();
+    }
+
     public List<Box> getFreshAirAreas() {
         return this.MAP == null ? new ArrayList<>() : this.MAP.freshAirAreas();
     }
@@ -48,6 +55,11 @@ public class SubmergedWorldMapComponent implements AutoSyncedComponent {
     @Override
     public void readFromNbt(NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
         this.MAP = SubmergedMaps.MAPS.get(Identifier.of(tag.getString("map")));
+        for (String key : tag.getKeys()) {
+            if (key.startsWith("map")) {
+                MAP_IDS.add(Identifier.of(tag.getString(key)));
+            }
+        }
     }
 
     @Override
@@ -58,5 +70,8 @@ public class SubmergedWorldMapComponent implements AutoSyncedComponent {
                 .map(Map.Entry::getKey)
                 .findFirst().orElse(Wathe.id("harpy_express")).toString()
         );
+        for (Identifier map : MAP_IDS) {
+            tag.putString("map_"+map.getPath(), map.toString());
+        }
     }
 }

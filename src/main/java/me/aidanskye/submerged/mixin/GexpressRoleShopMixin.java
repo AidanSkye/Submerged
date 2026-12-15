@@ -2,7 +2,6 @@ package me.aidanskye.submerged.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.doctor4t.wathe.util.ShopEntry;
-import dev.mapselect.config.GexpressConfig;
 import dev.mapselect.registry.MapSelectItems;
 import dev.mapselect.role.GexpressRoleShop;
 import net.minecraft.item.ItemStack;

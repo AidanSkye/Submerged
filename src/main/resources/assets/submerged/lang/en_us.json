@@ -2,16 +2,32 @@
   "death_reason.submerged.fell_into_lava": "burning alive.",
   "death_reason.submerged.elevator_crush": "being crushed by an elevator.",
   "death_reason.submerged.elevator_fall": "falling down an elevator shaft.",
+  "death_reason.submerged.wordle_fail": "sucking at wordle.",
 
   "task.job": "getting a job.",
+  "task.job.completed": "got a job",
   "task.swim": "going for a swim.",
+  "task.swim.completed": "went for a swim",
   "task.shower": "taking a §4shower§r.",
+  "task.shower.completed": "took a shower",
+  "task.wordle": "playing the wordle.",
+  "task.job.wordle": "completed the wordle.",
+
+  "task.drink.completed": "drank",
+  "task.eat.completed": "ate",
+  "task.outside.completed": "got fresh air",
+  "task.sleep.completed": "slept",
 
   "announcement.modifier.submerged.multitasker": "Multitasker",
-  "gui.watheextended.guidebook.modifier.desc.submerged.multitasker": "You've been diagnosed with ADHD.\nYou are constantly doing multiple things at the same time.\nYou no longer have a maximum task limit and have half the normal task cooldown.",
+  "gui.watheextended.guidebook.modifier.desc.submerged.multitasker": "You've been diagnosed with ADHD.\nYou are constantly doing multiple things at the same time.\nYour maximum task limit is now 3 and you have 1x the normal task cooldown.",
 
-  "submerged.argument.map.invalid": "Map could not be found",
+  "submerged.argument.map.invalid": "Map '%s' could not be found",
+  "submerged.argument.task.invalid": "Task '%s' could not be found",
 
+  "gui.label.submerged.wordle.death_notif": "until you DIE...",
+
+  "key.category.submerged.misc": "Submerged: Miscellaneous",
+  "key.submerged.wordle": "???",
   "key.category.submerged.debug": "Submerged: DEBUG",
   "key.submerged.pos1": "Vector Start",
   "key.submerged.pos2": "Vector End",
@@ -24,6 +40,7 @@
   "itemGroup.submerged.submerged": "Submerged",
 
   "item.submerged.job_application": "Job Application",
+  "item.submerged.wordle": "Wordle Menu",
   "item.submerged.map_creator": "Map Creator",
 
   "block.submerged.red_balloon": "Red Balloon",

@@ -5,20 +5,24 @@ import dev.doctor4t.wathe.block.SprinklerBlock;
 import dev.doctor4t.wathe.block_entity.SprinklerBlockEntity;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerMoodComponent;
+import me.aidanskye.submerged.Submerged;
+import me.aidanskye.submerged.game.SubmergedConstants;
 import me.aidanskye.submerged.game.mapeffect.clue.SubmergedClueMapEffect;
-import me.aidanskye.submerged.game.mapeffect.polus.SubmergedPolusMapEffect;
-import me.aidanskye.submerged.game.mapeffect.tree.SubmergedTreeMapEffect;
 import me.aidanskye.submerged.game.mapeffect.yacht.SubmergedYachtMapEffect;
+import me.aidanskye.submerged.game.task.utils.ConditionalTask;
+import me.aidanskye.submerged.game.task.utils.MapDependent;
+import me.aidanskye.submerged.game.task.utils.SubmergedTask;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public class ShowerTask implements PlayerMoodComponent.TrainTask, ConditionalTask, MapDependentTask {
+public class ShowerTask implements SubmergedTask, ConditionalTask, MapDependent {
     private int timer;
 
     @Override
@@ -41,8 +45,8 @@ public class ShowerTask implements PlayerMoodComponent.TrainTask, ConditionalTas
     }
 
     @Override
-    public String getName() {
-        return "shower";
+    public Identifier getId() {
+        return Submerged.id("shower");
     }
 
     @Override
@@ -59,16 +63,32 @@ public class ShowerTask implements PlayerMoodComponent.TrainTask, ConditionalTas
     }
 
     @Override
+    public PlayerMoodComponent.TrainTask getDefaultState() {
+        return new ShowerTask(SubmergedConstants.SHOWER_TASK_DURATION);
+    }
+
+    @Override
     public boolean canBeGenerated(PlayerEntity player) {
         return isMapWhitelisted(GameWorldComponent.KEY.get(player.getWorld()).getMapEffect());
     }
 
     public static boolean isShowering(PlayerEntity player) {
-        World world = player.getWorld();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
+        BlockPos playerPos = BlockPos.ofFloored(player.getEyePos());
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                mutable.set(playerPos.getX() + x, playerPos.getY(), playerPos.getZ() + z);
+                if (isUnderShower(player.getWorld(), mutable)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 
-        BlockPos headBlock =  player.getBlockPos().mutableCopy().add(0, 1, 0);
+    public static boolean isUnderShower(World world, BlockPos location) {
         for (int i = 1; i <= 5; i++) {
-            BlockPos pos = headBlock.mutableCopy().add(0, i, 0);
+            BlockPos pos = location.mutableCopy().add(0, i, 0);
             BlockState state = world.getBlockState(pos);
             if (isActiveShowerBlock(world, pos, state)) return true;
         }

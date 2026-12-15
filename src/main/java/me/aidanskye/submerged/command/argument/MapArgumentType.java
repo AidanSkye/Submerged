@@ -35,7 +35,7 @@ public class MapArgumentType implements ArgumentType<Identifier> {
     @Override
     public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
         return context.getSource() instanceof CommandSource
-                ? CommandSource.suggestIdentifiers(SubmergedMaps.MAPS.keySet().stream().toList(), builder)
+                ? CommandSource.suggestIdentifiers(SubmergedMaps.MAP_IDS, builder)
                 : Suggestions.empty();
     }
 

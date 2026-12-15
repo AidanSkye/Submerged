@@ -25,6 +25,8 @@ public class SubmergedMaps {
     private static final HashMap<Identifier, SubmergedMap> PERSISTENT_MAPS = new HashMap<>();
     private static final File MAPS_FOLDER = FabricLoader.getInstance().getConfigDir().resolve("submerged").resolve("maps").toFile();
 
+    public static final List<Identifier> MAP_IDS = new ArrayList<>();
+
     public static SubmergedMap HARPY_EXPRESS = registerPersistentMap(Wathe.id("harpy_express"), new SubmergedMap(
             new SubmergedMap.Settings(
                     null,

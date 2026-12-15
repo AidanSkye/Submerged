@@ -1,6 +1,5 @@
 package me.aidanskye.submerged.game.mapeffect.clue;
 
-import dev.doctor4t.wathe.cca.TrainWorldComponent;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;

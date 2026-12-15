@@ -1,12 +1,14 @@
 package me.aidanskye.submerged.game.task;
 
-import dev.doctor4t.wathe.api.WatheRoles;
-import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerMoodComponent;
+import me.aidanskye.submerged.Submerged;
+import me.aidanskye.submerged.game.task.utils.ConditionalTask;
+import me.aidanskye.submerged.game.task.utils.SubmergedTask;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.util.Identifier;
 
-public class JobTask implements PlayerMoodComponent.TrainTask, ConditionalTask {
+public class JobTask implements SubmergedTask, ConditionalTask {
     public boolean fulfilled = false;
 
     @Override
@@ -15,8 +17,8 @@ public class JobTask implements PlayerMoodComponent.TrainTask, ConditionalTask {
     }
 
     @Override
-    public String getName() {
-        return "job";
+    public Identifier getId() {
+        return Submerged.id("job");
     }
 
     @Override
@@ -29,6 +31,11 @@ public class JobTask implements PlayerMoodComponent.TrainTask, ConditionalTask {
         NbtCompound nbt = new NbtCompound();
         nbt.putInt("type", PlayerMoodComponent.Task.valueOf("SUBMERGED_JOB").ordinal());
         return nbt;
+    }
+
+    @Override
+    public PlayerMoodComponent.TrainTask getDefaultState() {
+        return new JobTask();
     }
 
     @Override
